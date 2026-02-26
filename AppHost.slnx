@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+
+  <Project Path="apphost/standalone/apphost.vcxproj" Id="d46fbc20-9c04-4dce-9d41-0f09fa7a9b3d" />
+  <Project Path="hostmisc/hostmisc.vcxproj" Id="067a4d9b-504a-4afa-8bc4-c8eb8392925d" />
+</Solution>

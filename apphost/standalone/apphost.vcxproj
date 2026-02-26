@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{d46fbc20-9c04-4dce-9d41-0f09fa7a9b3d}</ProjectGuid>
+    <RootNamespace>apphost</RootNamespace>
+    <MileProjectType>ConsoleApplication</MileProjectType>
+    <MileProjectEnableVCLTLSupport>true</MileProjectEnableVCLTLSupport>
+    <MileProjectOriginalFilename>apphost.exe</MileProjectOriginalFilename>
+  </PropertyGroup>
+  <Import Sdk="Mile.Project.Configurations" Version="1.0.1917" Project="Mile.Project.Platform.x64.props" />
+  <Import Sdk="Mile.Project.Configurations" Version="1.0.1917" Project="Mile.Project.Cpp.Default.props" />
+  <Import Sdk="Mile.Project.Configurations" Version="1.0.1917" Project="Mile.Project.Cpp.props" />
+  <PropertyGroup>
+    <IncludePath>$(SolutionDir);$(SolutionDir)fxr;$(SolutionDir)hostmisc;$(SolutionDir)apphost;$(IncludePath)</IncludePath>
+    <ExternalIncludePath>$(SolutionDir)eng;$(ExternalIncludePath)</ExternalIncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <Link>
+      <AdditionalDependencies>advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <ClCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);HOST_AMD64;HOST_64BIT;HOST_WINDOWS;_FILE_OFFSET_BITS=64;_TIME_BITS=64;TARGET_AMD64;TARGET_64BIT;TARGET_WINDOWS;UNICODE;FEATURE_APPHOST</PreprocessorDefinitions>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <DisableSpecificWarnings>4100</DisableSpecificWarnings>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="$(SolutionDir)apphost\apphost.windows.cpp" />
+    <ClCompile Include="$(SolutionDir)apphost\bundle_marker.cpp" />
+    <ClCompile Include="$(SolutionDir)apphost\standalone\hostfxr_resolver.cpp" />
+    <ClCompile Include="$(SolutionDir)corehost.cpp" />
+    <ClCompile Include="$(SolutionDir)fxr_resolver.cpp" />
+    <ClInclude Include="$(SolutionDir)apphost\apphost.windows.h" />
+    <ClInclude Include="$(SolutionDir)apphost\bundle_marker.h" />
+    <ClInclude Include="$(SolutionDir)hostfxr_resolver.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(SolutionDir)hostmisc\hostmisc.vcxproj" />
+  </ItemGroup>
+  <Import Sdk="Mile.Project.Configurations" Version="1.0.1917" Project="Mile.Project.Cpp.targets" />
+</Project>
